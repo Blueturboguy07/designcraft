@@ -309,7 +309,6 @@ pub(super) const TABLE: &[(&str, &str)] = &[
     ("Remove Frame from Thread", "Retirer le bloc du chaînage"),
     ("Reorder Objects", "Réorganiser les objets"),
     ("Report an Issue", "Signaler un problème"),
-    ("Report an issue", "Signaler un problème"),
     ("Reset Bar Position", "Réinitialiser la position de la barre"),
     ("Resize Row or Column", "Redimensionner la ligne ou la colonne"),
     ("Resize Window", "Redimensionner la fenêtre"),

@@ -1048,6 +1048,12 @@ fn run_ui_part5(app: &mut DesignApp, id: &str, p: &Value) -> Option<Result<Value
             }
             _ => Err("help.app: give `app` (e.g. \"photocraft\")".into()),
         },
+        // publik's page, drawn in place of the app. The web build keeps the link below.
+        #[cfg(not(target_arch = "wasm32"))]
+        "help.issues" => {
+            craft_publik::report::open();
+            Ok(Value::Null)
+        }
         h if h.starts_with("help.") && designcraft_engine::links::get(&h[5..]).is_some() => {
             let url = designcraft_engine::links::get(&h[5..]).unwrap_or_default().to_string();
             app.ui.pending_urls.push(url.clone());

@@ -145,9 +145,12 @@ pub fn show(app: &mut DesignApp, ctx: &egui::Context) {
                 let w = 330.0;
                 ui.add_space(((ui.available_width() - w) / 2.0).max(0.0));
                 for (text, key) in
-                    [("DesignCraft page", "appPage"), ("GitHub", "github"), ("publikhq.com/adobe", "website"), ("Report an issue", "issues")]
+                    [("DesignCraft page", "appPage"), ("GitHub", "github"), ("publikhq.com/adobe", "website"), ("Report a Bug", "issues")]
                 {
-                    if link(ui, crate::i18n::tr(&app.ui.language, text), links::get(key).unwrap_or_default(), t.accent) {
+                    let text = crate::i18n::tr(&app.ui.language, text);
+                    // "Report a Bug" is a page of the app, not a web address.
+                    let tip = if key == "issues" { text } else { links::get(key).unwrap_or_default() };
+                    if link(ui, text, tip, t.accent) {
                         open = Some(key);
                     }
                     ui.add_space(6.0);

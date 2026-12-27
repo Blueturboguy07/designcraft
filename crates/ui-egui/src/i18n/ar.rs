@@ -1625,7 +1625,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
     ("Release Compound Path", "فك المسار المركب"),
     ("Remove All Local Overrides", "إزالة جميع التجاوزات المحلية"),
     ("Remove Document", "إزالة المستند"),
-    ("Report an Issue…", "الإبلاغ عن مشكلة…"),
+    ("Report a Bug", "الإبلاغ عن خطأ"),
     ("Reset Shortcuts", "إعادة تعيين الاختصارات"),
     ("Reset Workspace", "إعادة تعيين مساحة العمل"),
     ("Resize", "تغيير الحجم"),

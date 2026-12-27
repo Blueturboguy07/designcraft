@@ -405,7 +405,7 @@ pub const UI_COMMANDS: &[(&str, &str, Option<&str>, &str)] = &[
     ("window.taskBarReset", "Reset Bar Position", None, "{} — the Contextual Task Bar follows the selection again, under it"),
     ("help.appPage", "DesignCraft Website…", None, "{} — opens https://publikhq.com/designcraft"),
     ("help.github", "DesignCraft on GitHub…", None, "{} — opens https://github.com/Blueturboguy07/designcraft"),
-    ("help.issues", "Report an Issue…", None, "{} — opens the GitHub issue tracker"),
+    ("help.issues", "Report a Bug", None, "{} — opens the page Report a Bug (the web build: the GitHub issue tracker)"),
     ("help.website", "ArtCraft Website…", None, "{} — opens https://publikhq.com/adobe"),
     ("help.app", "ArtCraft App Page…", None, "{app} — opens https://publikhq.com/{app} (e.g. photocraft)"),
     (

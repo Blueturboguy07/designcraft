@@ -143,6 +143,13 @@ pub(super) fn guide_spread(app: &DesignApp) -> Option<Value> {
 /// ⌘A, ⌘C, ⌘X, ⌘V, ⌘Z and ⇧⌘Z before the window sees them, so while a text field has keyboard
 /// focus, Select All, Copy, Cut, Paste, Undo and Redo act on that field, as in any Mac app.
 pub fn activate_native(app: &mut DesignApp, ctx: &egui::Context, id: &str, params: &Value) {
+    // The page "Report a Bug" covers the app: Cut, Copy, Paste and Select All are for its text, and
+    // of the commands only Quit runs beneath it.
+    #[cfg(not(target_arch = "wasm32"))]
+    if craft_publik::report::is_open() && id != "app.quit" {
+        forward_to_text_edit(app, ctx, id);
+        return;
+    }
     if params.is_null() && ctx.text_edit_focused() && forward_to_text_edit(app, ctx, id) {
         return;
     }

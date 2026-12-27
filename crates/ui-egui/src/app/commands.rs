@@ -31,7 +31,12 @@ impl DesignApp {
         let r = self.session.execute(id, &params).map_err(|e| e.to_string());
         self.after_engine();
         match &r {
-            Err(e) => self.status(e.clone()),
+            Err(e) => {
+                // For the lines "Also sent" of a bug report.
+                #[cfg(not(target_arch = "wasm32"))]
+                craft_publik::report::message(e);
+                self.status(e.clone());
+            }
             // Copied text goes to the system clipboard too, whichever way Copy was chosen.
             Ok(v) if system_clipboard && matches!(id, "edit.copy" | "edit.cut") => {
                 let text = match v.get("text").and_then(Value::as_str) {

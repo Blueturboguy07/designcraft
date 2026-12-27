@@ -152,6 +152,11 @@ fn tools_slot_width(available: f32, tools_w: f32) -> f32 {
     (available - 1.0).max(tools_w)
 }
 
+/// The round "Report a Bug" button, and the room it takes at the right end of the bar (the web
+/// build has no publik module).
+const REPORT_BUTTON: f32 = 24.0;
+const REPORT_SLOT: f32 = if cfg!(target_arch = "wasm32") { 0.0 } else { REPORT_BUTTON + 6.0 };
+
 /// Lay out the application bar, native/custom title handling, menu and tool scrolling, drag region, caption controls and search.
 pub fn app_bar(app: &mut DesignApp, ui: &mut egui::Ui) {
     let t = Tokens::get(ui.ctx());
@@ -214,7 +219,16 @@ pub fn app_bar(app: &mut DesignApp, ui: &mut egui::Ui) {
                     caption_buttons(app, ui);
                 });
             }
-            let scrolled = egui::Rect::from_min_max(full.min, egui::pos2(full.max.x - caption_w, full.max.y));
+            // "Report a Bug" is always there too, however narrow the window.
+            let report = egui::Rect::from_min_max(
+                egui::pos2(full.max.x - caption_w - REPORT_SLOT, full.min.y),
+                egui::pos2(full.max.x - caption_w, full.max.y),
+            );
+            #[cfg(not(target_arch = "wasm32"))]
+            ui.scope_builder(egui::UiBuilder::new().max_rect(report).layout(egui::Layout::right_to_left(egui::Align::Center)), |ui| {
+                craft_publik::report::button(ui, REPORT_BUTTON);
+            });
+            let scrolled = egui::Rect::from_min_max(full.min, report.left_bottom());
             ui.scope_builder(egui::UiBuilder::new().max_rect(scrolled), |ui| {
                 // The right-hand controls' width, measured last frame: in a window too narrow for them
                 // and the menus they follow the menus, and the bar scrolls sideways.

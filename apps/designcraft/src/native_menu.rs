@@ -22,6 +22,8 @@ pub struct NativeMenu {
     items: HashMap<String, (String, Value, Handle)>,
     events: Receiver<MenuEvent>,
     last_refresh: f64,
+    /// Whether the page "Report a Bug" was open at the last refresh.
+    report_open: bool,
     /// The interface language the titles are in, whether CJK features are shown and whether the
     /// Keyboard Shortcuts dialog records keys (the menu then has no key equivalents, so the keys
     /// reach the dialog): the menu is rebuilt when any of them changes.
@@ -133,6 +135,7 @@ impl NativeMenu {
             items,
             events,
             last_refresh: 0.0,
+            report_open: false,
             shown_for: (app.ui.language.clone(), designcraft_ui_egui::cjk_features(app), app.shortcut_recording()),
             recent,
             keys,
@@ -196,10 +199,11 @@ impl NativeMenu {
             *self = Self::build_bar(app, events);
         }
         let now = designcraft_ui_egui::now_ms();
-        if now - self.last_refresh < 250.0 {
+        let report_open = craft_publik::report::is_open();
+        if report_open == self.report_open && now - self.last_refresh < 250.0 {
             return;
         }
-        self.last_refresh = now;
+        (self.last_refresh, self.report_open) = (now, report_open);
         // A shortcut set in the Keyboard Shortcuts dialog: macOS gives key equivalents to the
         // menu bar before the window sees the key, so the bar must carry the new keys.
         if self.keys.iter().any(|(id, sc)| shortcut(app, id) != *sc) {

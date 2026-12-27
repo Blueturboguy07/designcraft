@@ -913,7 +913,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
     ("Release Compound Path", "Rilascia tracciato composto"),
     ("Remove All Local Overrides", "Rimuovi tutte le modifiche locali"),
     ("Remove Document", "Rimuovi documento"),
-    ("Report an Issue…", "Segnala un problema…"),
+    ("Report a Bug", "Segnala un bug"),
     ("Reset Shortcuts", "Ripristina scelte rapide"),
     ("Reset Workspace", "Ripristina area di lavoro"),
     ("Resize", "Ridimensiona"),

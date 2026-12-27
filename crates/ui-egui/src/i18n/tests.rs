@@ -539,7 +539,7 @@ fn interface_strings() -> HashSet<&'static str> {
         "Press keys…",
         "Range:",
         "Redefine Document Style",
-        "Report an issue",
+        "Report a Bug",
         "Reverse the order",
         "Sort Entries in Alphabetical Order",
         "Story {story} ← story {parent}",

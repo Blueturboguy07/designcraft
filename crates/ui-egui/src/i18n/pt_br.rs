@@ -1782,7 +1782,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
     ("Reject All Changes", "Rejeitar todas as alterações"),
     ("Release Compound Path", "Liberar traçado composto"),
     ("Remove Document", "Remover documento"),
-    ("Report an Issue…", "Relatar um problema…"),
+    ("Report a Bug", "Relatar um bug"),
     ("Reset Shortcuts", "Redefinir atalhos"),
     ("Reset Workspace", "Redefinir espaço de trabalho"),
     ("Resize", "Redimensionar"),

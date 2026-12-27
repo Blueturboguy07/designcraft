@@ -214,6 +214,8 @@ impl DesignApp {
             self.take_pending_drops(&ctx);
             menus::shortcuts(self, &ctx);
         }
+        #[cfg(not(target_arch = "wasm32"))]
+        craft_publik::report::page(if self.session.active().is_none() { "Start" } else { "Document" });
         let t0 = now_ms();
         let t = theme::Tokens::get(&ctx);
         let presenting = self.ui.screen_mode == ScreenMode::Presentation;

@@ -59,10 +59,15 @@ impl eframe::App for App {
         self.startup.enter();
         // Queue/deadline work only. A hidden `run_logic` tick also reports pass index zero, so
         // startup counters and native-menu polling must not live here.
-        self.app.logic(ctx);
+        // The page "Report a Bug" keeps its keys and clicks to itself.
+        craft_publik::report::behind(ctx, || self.app.logic(ctx));
         self.startup.leave();
     }
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw: &mut egui::RawInput) {
+        // Files dropped on the page "Report a Bug" are not for the app.
+        if craft_publik::report::is_open() {
+            raw.dropped_files.clear();
+        }
         self.app.raw_input_hook(ctx, raw);
     }
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
