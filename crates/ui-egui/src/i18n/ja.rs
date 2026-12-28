@@ -935,7 +935,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
     ("Release Compound Path", "複合パスを解除"),
     ("Remove All Local Overrides", "ローカルのオーバーライドをすべて解除"),
     ("Remove Document", "ドキュメントを除外"),
-    ("Report an Issue…", "問題を報告…"),
+    ("Report a Bug", "バグを報告"),
     ("Reset Shortcuts", "ショートカットをリセット"),
     ("Reset Workspace", "ワークスペースをリセット"),
     ("Resize", "サイズを変更"),

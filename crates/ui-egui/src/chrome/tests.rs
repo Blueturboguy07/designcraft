@@ -678,6 +678,20 @@ fn the_mac_window_is_not_movable_on_the_title_bar_controls() {
     }
 }
 
+/// The smallest window of the desktop app: the button is in the title bar, after the bar's controls.
+#[test]
+fn the_report_a_bug_button_covers_nothing_in_the_smallest_window() {
+    let mut app = app();
+    app.integrated_titlebar = true;
+    let h = test_window::open(app, vec2(900.0, 560.0));
+    let bar = test_window::panel_rect(&h, "app_bar");
+    let button = rect(&h, "Report a Bug");
+    assert!(bar.contains_rect(button) && button.max.y <= bar.min.y + super::MAC_APP_BAR, "{button:?} in {bar:?}");
+    for label in ["Home", "Help", "Share"] {
+        assert!(!rect(&h, label).intersects(button), "{label} under {button:?}");
+    }
+}
+
 #[test]
 fn a_narrow_window_scrolls_the_app_bar() {
     let w = 640.0;

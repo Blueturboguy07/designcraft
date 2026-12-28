@@ -1345,7 +1345,7 @@ pub(super) const TABLE: &[(&str, &str)] = &[
     ("Replace With", "Csere erre"),
     ("Replace with:", "Csere erre:"),
     ("Report an Issue", "Hiba bejelentése"),
-    ("Report an Issue…", "Hiba bejelentése…"),
+    ("Report a Bug", "Hiba bejelentése"),
     ("Required", "Kötelező"),
     ("Reset", "Visszaállítás"),
     ("Reset All to Defaults", "Összes alapérték visszaállítása"),

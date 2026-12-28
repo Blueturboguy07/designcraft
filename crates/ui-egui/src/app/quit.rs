@@ -43,6 +43,9 @@ impl DesignApp {
                 return;
             }
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+            // Quitting while the page "Report a Bug" is open: the question must be seen. Its text stays.
+            #[cfg(not(target_arch = "wasm32"))]
+            craft_publik::report::close();
             // Dock Quit can arrive while the app is hidden or minimized. Make its question
             // visible through the normal safe window commands before asking about documents.
             ctx.send_viewport_cmd(egui::ViewportCommand::Visible(true));
